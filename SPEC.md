@@ -12,7 +12,7 @@ A one-weekend Python prototype in which a freelancer invoice is paid in test USD
 
 The point it makes: the payment itself is the proof of settlement. No bank, card network or payment processor confirms it, and anyone can check it.
 
-Status: draft v0.1, planning only.
+Status: draft v0.1, planning only. Code lives in [stablecoin-invoice on GitHub](https://github.com/rohitdwivedi3012-arch/stablecoin-invoice) (public).
 
 ## Goals and non-goals
 
@@ -59,7 +59,7 @@ The trade-offs: payments cannot be reversed, there is no help desk, users must l
 
 ## Decision log
 
-Eleven decisions are confirmed; five more are proposed and wait for the builder's OK.
+All sixteen decisions are confirmed; the payment rules that follow from them are under Payment behaviour.
 
 | Topic | Choice | Status |
 | --- | --- | --- |
@@ -74,11 +74,11 @@ Eleven decisions are confirmed; five more are proposed and wait for the builder'
 | Scope | Create invoice, pay it, detect Paid with an explorer link, show balances before and after | Confirmed |
 | Deliverables | Repo, teaching README, 2-minute demo video | Confirmed |
 | Landing page | Not this weekend | Confirmed |
-| Matching payments to invoices | Unique amount per invoice plus scanning the blockchain | Proposed |
-| Blockchain connection | Base's free public endpoint, sepolia.base.org | Proposed |
-| Python version | Python 3.14 in a project virtual environment; 3.15 cannot install web3 because its dependency ckzg has no Windows build for 3.15 yet | Proposed |
-| Repo | GitHub repo is the project home; public only after a check that no keys were ever saved in it | Proposed |
-| How we work | Claude writes the code in small explained steps; the builder runs each step and does the faucet steps | Proposed |
+| Matching payments to invoices | Unique amount per invoice plus scanning the blockchain | Confirmed |
+| Blockchain connection | Base's free public endpoint, sepolia.base.org | Confirmed |
+| Python version | Python 3.14 in a project virtual environment; 3.15 cannot install web3 because its dependency ckzg has no Windows build for 3.15 yet | Confirmed |
+| Repo | GitHub repo is the project home; public only after a check that no keys were ever saved in it | Confirmed |
+| How we work | Claude writes the code in small explained steps; the builder runs each step and does the faucet steps | Confirmed |
 
 ## Architecture
 
@@ -109,7 +109,7 @@ The app never needs the freelancer's private key, because receiving money requir
 
 ## Matching payments to invoices
 
-Each invoice asks for a unique amount, and the app marks it Paid when a transfer of exactly that amount reaches the freelancer (proposed). A USDC transfer has no reference field, only from, to and value, so the amount itself carries the reference.
+Each invoice asks for a unique amount, and the app marks it Paid when a transfer of exactly that amount reaches the freelancer. A USDC transfer has no reference field, only from, to and value, so the amount itself carries the reference.
 
 **Unique amount**
 
@@ -209,14 +209,17 @@ The prototype is done when all eight checks pass.
 - [ ] `.env` is not in the repo or its history.
 - [ ] The README explains stablecoins, settlement versus a bank transfer, the matching approach, the trade-offs and what was learned.
 
-## Open questions
+## Payment behaviour
 
-Five questions remain for the next planning round.
+Four rules decide what the app shows once money moves; one fact is still to be looked up during the build.
 
-- [ ] **Finality:** mark Paid as soon as the transfer is in a block, or wait a few more blocks?
-- [ ] **Wrong amounts:** how to treat underpayment, overpayment or a second payment? Proposed: ignore anything that is not an exact match and list it as an unmatched transfer.
-- [ ] **Expiry:** should unpaid invoices expire so their unique amounts can be reused?
-- [ ] **Checking:** a manual Check payment button, or automatic checks every few seconds?
+| Rule | Decision |
+| --- | --- |
+| Finality | An invoice is Paid as soon as its transfer is in a block (about 2 seconds on Base). The README notes that real systems often wait for more blocks. |
+| Wrong amounts | Only an exact match marks an invoice Paid. Any other incoming transfer is listed under Unmatched transfers. No partial payments, no automatic refunds. |
+| Expiry | Unpaid invoices never expire this weekend. |
+| Checking | The page checks every 5 seconds while it is open, and each unpaid invoice also has a Check payment button. |
+
 - [ ] **Endpoint limits:** the largest block range one log request may cover on sepolia.base.org, to be looked up during the build.
 
 ## Future ideas
