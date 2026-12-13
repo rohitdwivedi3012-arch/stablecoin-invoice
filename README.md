@@ -7,3 +7,7 @@ A weekend passion project to learn how **stablecoin payments settle**: a freelan
 > Testnet only. No real money is involved.
 
 **Planned stack:** Python 3.14 · [web3.py](https://web3py.readthedocs.io/) · [Streamlit](https://streamlit.io/) · Base Sepolia · Circle test USDC
+
+## Credits
+
+Planned and written by [@rohitdwivedi3012-arch](https://github.com/rohitdwivedi3012-arch) together with [Claude](https://claude.ai) (Anthropic), which helped stress-test the plan, look up the facts and draft the spec.
