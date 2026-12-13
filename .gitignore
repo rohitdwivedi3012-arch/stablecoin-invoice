@@ -9,3 +9,7 @@ __pycache__/
 
 # Local data
 invoices.json
+
+# design page: the checker's working files and screenshots stay local
+design/.taste-skill/
+design/shots/
