@@ -1,0 +1,4 @@
+# Python 3.14 (3.15 cannot install web3 yet: its dependency ckzg has no Windows build for 3.15)
+web3>=8
+streamlit
+python-dotenv
